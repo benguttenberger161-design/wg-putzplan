@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --prefix scripts --no-audit --no-fund
-      - run: node scripts/erinnerungen.mjs
+      - run: npm install --no-audit --no-fund
+      - run: node erinnerungen.mjs
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           TEST: ${{ github.event.inputs.test == 'true' }}
