@@ -1,0 +1,38 @@
+# Diese Datei gehört nach .github/workflows/erinnerungen.yml (siehe Anleitung, Schritt 8).
+name: Erinnerungen
+
+on:
+  schedule:
+    # Sonntag, Montag und Mittwoch jede Stunde. Das Skript entscheidet selbst, was fällig ist.
+    - cron: '5 * * * 0,1,3'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test-Nachricht an alle Geräte schicken'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  senden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix scripts --no-audit --no-fund
+      - run: node scripts/erinnerungen.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TEST: ${{ github.event.inputs.test == 'true' }}
+          REPO: ${{ github.repository }}
+          TZ: Europe/Berlin
+      - name: Zeitplan aktiv halten
+        if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/erinnerungen.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
