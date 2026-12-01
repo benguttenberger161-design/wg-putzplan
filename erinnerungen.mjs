@@ -4,7 +4,7 @@
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
-import { clean, cleanWeek, ev, key, kw, weekIndex, deadline, dlLabel, shown } from '../docs/logic.js';
+import { clean, cleanWeek, ev, key, kw, weekIndex, deadline, dlLabel, shown } from './logic.js';
 
 let sa = {};
 try { sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}'); } catch (e) {}
