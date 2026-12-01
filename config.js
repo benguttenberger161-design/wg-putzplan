@@ -2,13 +2,12 @@
 // Diese Werte sind nicht geheim, sie stehen in jeder Firebase-Web-App im Code.
 self.PUTZPLAN_CONFIG = {
   firebase: {
-    apiKey: "HIER_EINTRAGEN",
-    authDomain: "HIER_EINTRAGEN",
-    projectId: "HIER_EINTRAGEN",
-    storageBucket: "HIER_EINTRAGEN",
-    messagingSenderId: "HIER_EINTRAGEN",
-    appId: "HIER_EINTRAGEN"
+    apiKey: "AIzaSyCQzwM-JAgdsWVZtl6MZoKhlwnjRoPnXTs",
+    authDomain: "wg-putzplan-37d37.firebaseapp.com",
+    projectId: "wg-putzplan-37d37",
+    storageBucket: "wg-putzplan-37d37.firebasestorage.app",
+    messagingSenderId: "79921729421",
+    appId: "1:79921729421:web:0bba3b6f0e3b83234637c4"
   },
-  // Projekteinstellungen → Cloud Messaging → Web-Push-Zertifikate → Schlüsselpaar
-  vapidKey: "HIER_EINTRAGEN"
+  vapidKey: "BDECskGblNt20VWMmX0-snSAV4zJs1KLwwyYwWIJ61OkolhMtleCt1cXDsYZePUqoTM468_qNh8WvwY_67cD3bc"
 };
